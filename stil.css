@@ -84,6 +84,26 @@ footer {
   color: var(--yazi-ikincil);
 }
 
+/* İlan ızgarası: her sütun en az 16rem (256px). Sığan kadar sütun açılır,
+   kalan boşluk 1fr ile paylaştırılır. Medya sorgusu gerekmez:
+   375px → 1 sütun, 768px → 2 sütun, 1200px → 3 sütun. */
+.ilan-listesi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kart {
+  padding: 1rem;
+  border: 1px solid var(--cizgi);
+  border-top: 6px solid var(--ana);
+  border-radius: var(--yaricap);
+  background: var(--yuzey);
+}
+
 /* Form */
 form {
   max-width: 36rem;
