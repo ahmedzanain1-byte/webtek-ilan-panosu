@@ -44,6 +44,25 @@ function ciz(liste) {
   else durum("veri", `${liste.length} ilan`);
 }
 
+// Süzgeci (#alan) ve aramayı (#arama) birlikte uygular, kalanları çizer.
+// Hiç ilan kalmazsa ciz() durumu "bos" yapar.
+function suz() {
+  const secilenAlan = $("#alan").value;
+  // "tr" yerel ayarı: "I" → "ı", "İ" → "i" doğru küçülür (MARTI → martı)
+  const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
+
+  const sonuc = ilanlar.filter((ilan) => {
+    const alanUyuyor = secilenAlan === "" || ilan.alan === secilenAlan;
+    const metin = `${ilan.pozisyon} ${ilan.firma}`.toLocaleLowerCase("tr");
+    return alanUyuyor && metin.includes(aranan);
+  });
+
+  ciz(sonuc);
+}
+
+$("#alan").addEventListener("change", suz);
+$("#arama").addEventListener("input", suz);
+
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
@@ -61,7 +80,7 @@ async function baslat() {
     // json() bir Promise döndürür; await olmadan ilanlar dizi değil Promise olur.
     ilanlar = await yanit.json();
 
-    ciz(ilanlar);
+    suz();   // ciz(ilanlar) yerine: o anki süzgeç ve arama değerleri de hesaba katılır
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }

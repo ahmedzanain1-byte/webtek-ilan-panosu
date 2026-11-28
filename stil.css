@@ -84,6 +84,18 @@ footer {
   color: var(--yazi-ikincil);
 }
 
+/* Süzgeç ve arama: yan yana; dar ekranda alt alta (flex-wrap) */
+.suzgecler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.suzgecler p {
+  flex: 1 1 14rem;
+  margin: 0 0 0.5rem;
+}
+
 /* İlan ızgarası: her sütun en az 16rem (256px). Sığan kadar sütun açılır,
    kalan boşluk 1fr ile paylaştırılır. Medya sorgusu gerekmez:
    375px → 1 sütun, 768px → 2 sütun, 1200px → 3 sütun. */
@@ -173,14 +185,15 @@ input[type="checkbox"] {
   accent-color: var(--ana);
 }
 
-/* Kullanıcı alana dokunduktan sonra kurala uyup uymadığı renkle görünür */
-input:user-invalid,
-select:user-invalid {
+/* Kullanıcı alana dokunduktan sonra kurala uyup uymadığı renkle görünür.
+   Yalnızca formda: arama kutusu yazınca yeşile dönmesin. */
+form input:user-invalid,
+form select:user-invalid {
   border-color: var(--hata);
 }
 
-input:user-valid,
-select:user-valid {
+form input:user-valid,
+form select:user-valid {
   border-color: var(--basari);
 }
 
