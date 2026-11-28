@@ -8,6 +8,41 @@ const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", si
 
 let ilanlar = [];
 
+// --- Başvuracaklarım listesi ---------------------------------------------
+// localStorage'da "basvuracaklarim" anahtarıyla, ilan id'lerinden oluşan bir
+// dizi olarak saklanır. Örnek değer: [2,7]
+const ANAHTAR = "basvuracaklarim";
+
+// Kayıtlı listeyi okur. Kayıt yoksa (null), bozuksa ya da depolama
+// kapalıysa (gizli pencere) boş dizi döner; sayfa yine çalışır.
+function listeyiOku() {
+  try {
+    const kayit = JSON.parse(localStorage.getItem(ANAHTAR));
+    return Array.isArray(kayit) ? kayit : [];
+  } catch {
+    return [];
+  }
+}
+
+let basvuracaklarim = listeyiOku();
+
+function listeyiKaydet() {
+  try {
+    localStorage.setItem(ANAHTAR, JSON.stringify(basvuracaklarim));
+  } catch {
+    // Depolama kapalıysa liste yalnızca bu sayfa açıkken kalır.
+  }
+}
+
+function sayaciGuncelle() {
+  $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
+
+function dugmeYazisi(id) {
+  return basvuracaklarim.includes(id) ? "Listemden çıkar" : "Listeme ekle";
+}
+// -------------------------------------------------------------------------
+
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
   $("#durum").dataset.durum = tur;
@@ -33,7 +68,12 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const dugme = document.createElement("button");
+  dugme.type = "button";              // formun içinde olmasa da açıkça "button"
+  dugme.className = "basvur";
+  dugme.textContent = dugmeYazisi(ilan.id);
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
@@ -62,6 +102,29 @@ function suz() {
 
 $("#alan").addEventListener("change", suz);
 $("#arama").addEventListener("input", suz);
+
+// Olay delegasyonu: her karta ayrı dinleyici yerine #ilanlar üzerinde tek dinleyici.
+// Kartlar her süzgeçte yeniden üretildiği için bu dinleyici hep geçerli kalır.
+$("#ilanlar").addEventListener("click", (olay) => {
+  const dugme = olay.target.closest(".basvur");
+  if (!dugme) return;                         // düğme dışında bir yere tıklandı
+
+  // dataset değeri her zaman metindir ("2"); dizideki id'ler sayı (2).
+  // Çevirmezsek includes("2") hiçbir zaman true olmaz.
+  const id = Number(dugme.closest(".kart").dataset.id);
+
+  if (basvuracaklarim.includes(id)) {
+    basvuracaklarim = basvuracaklarim.filter((x) => x !== id);
+  } else {
+    basvuracaklarim.push(id);
+  }
+
+  listeyiKaydet();
+  sayaciGuncelle();
+  dugme.textContent = dugmeYazisi(id);
+});
+
+sayaciGuncelle();
 
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");

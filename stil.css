@@ -108,7 +108,26 @@ footer {
   list-style: none;
 }
 
+/* Başlık solda, sayaç sağda; dar ekranda sayaç alta iner */
+.bolum-basi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.bolum-basi p {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ana-koyu);
+}
+
+/* Kart dikey bir flex kutusu: düğme margin-top: auto ile hep en altta durur,
+   böylece yan yana kartlarda düğmeler aynı hizada olur. */
 .kart {
+  display: flex;
+  flex-direction: column;
   padding: 1rem;
   border: 1px solid var(--cizgi);
   border-top: 6px solid var(--ana);
@@ -129,6 +148,27 @@ footer {
 .kart p:nth-of-type(-n + 2) {
   color: var(--yazi-ikincil);
   font-size: 0.9rem;
+}
+
+.kart p:last-of-type {
+  margin-bottom: 0.75rem;
+}
+
+/* Kart düğmesi: genel düğmeden daha sade (çerçeveli). .basvur (0,1,0)
+   button (0,0,1) seçicisinden daha özgül olduğu için onu ezer. */
+.basvur {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.35rem 1rem;
+  border-color: var(--ana-koyu);
+  background: var(--yuzey);
+  color: var(--ana-koyu);
+  font-size: 1rem;
+}
+
+.basvur:hover {
+  border-color: var(--ana-koyu);
+  background: var(--ana-acik);
 }
 
 /* Durum iletisi: app.js data-durum değerini değiştirdikçe görünüm değişir */
