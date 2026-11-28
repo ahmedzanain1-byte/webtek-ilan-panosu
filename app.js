@@ -1,5 +1,8 @@
 // app.js: ilanlar.json dosyasını okur ve ilanları kart olarak sayfaya basar.
-// Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
+// Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch ve modüller çalışmaz.
+// Bu dosya bir ES modülüdür (index.html'de type="module").
+
+import { ilanlariGetir } from "./veri.js";   // ./ ve .js uzantısı zorunlu
 
 const ADRES = "ilanlar.json";
 const $ = (secici) => document.querySelector(secici);
@@ -129,20 +132,8 @@ sayaciGuncelle();
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
-    const yanit = await fetch(ADRES);
-
-    // TAMAMLAYIN 1: Yanıt başarılı değilse (örneğin 404) bir hata fırlatın.
-    // Hata mesajında yanıtın durum kodu yazsın.
-    // fetch, 404'te bile hata fırlatmaz; yalnızca ağ koptuğunda fırlatır.
-    // Bu yüzden yanit.ok (durum kodu 200-299 mu?) değerine kendimiz bakıyoruz.
-    if (!yanit.ok) {
-      throw new Error(`HTTP ${yanit.status}`);
-    }
-
-    // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
-    // json() bir Promise döndürür; await olmadan ilanlar dizi değil Promise olur.
-    ilanlar = await yanit.json();
-
+    // fetch artık veri.js'te. ilanlariGetir bir Promise döndürür; await ile dizi gelir.
+    ilanlar = await ilanlariGetir(ADRES);
     suz();   // ciz(ilanlar) yerine: o anki süzgeç ve arama değerleri de hesaba katılır
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
